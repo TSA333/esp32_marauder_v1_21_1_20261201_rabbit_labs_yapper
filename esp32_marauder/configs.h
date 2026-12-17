@@ -28,6 +28,7 @@
   //#define MARAUDER_MULTIBOARD_S3
   //#define ESP32_LDDB
   //#define MARAUDER_DEV_BOARD_PRO
+  #define RABBIT_LABS_YAPPER_BOARD
   //#define XIAO_ESP32_S3
   //#define XIAO_ESP32_C5
   //#define MARAUDER_REV_FEATHER
@@ -125,6 +126,8 @@
     #define HARDWARE_NAME "ESP32 LDDB"
   #elif defined(MARAUDER_DEV_BOARD_PRO)
     #define HARDWARE_NAME "Flipper Zero Dev Board Pro"
+ #elif defined(RABBIT_LABS_YAPPER_BOARD)
+    #define HARDWARE_NAME "Rabbit Labs Yapper Board"
   #elif defined(XIAO_ESP32_S3)
     #define HARDWARE_NAME "XIAO ESP32 S3"
   #elif defined(XIAO_ESP32_C5)
@@ -161,6 +164,8 @@
     #define FCC_ID "2AC7Z-ESP32WROOM32U"
   #elif defined(MARAUDER_DEV_BOARD_PRO)
     #define FCC_ID "2AC7Z-ESP32WROOM32E"
+#elif defined(RABBIT_LABS_YAPPER_BOARD)
+    #define FCC_ID "2AC7Z-ESP32WROOM32UE"
   #else
     #define FCC_ID "See hardware label"
   #endif
@@ -189,7 +194,7 @@
       defined(MARAUDER_CARDPUTER) || defined(MARAUDER_CARDPUTER_ADV) || \
       defined(MARAUDER_V8) || defined(MARAUDER_PANCAKE) || \
       defined(MARAUDER_MINI_V3) || defined(MARAUDER_M5_NANO_C6) || \
-      defined(MARAUDER_POOM)
+      defined(MARAUDER_POOM) || defined(RABBIT_LABS_YAPPER_BOARD)
     #define HAS_CSI_MOTION
   #endif
 
@@ -575,6 +580,23 @@
     //#define HAS_SCREEN
     #define HAS_SD
     #define USE_SD
+    //#define HAS_TEMP_SENSOR
+    #define HAS_GPS
+    #define HAS_NIMBLE_2
+    #define HAS_IDF_3
+    #define HAS_DIRECT_UPLOAD
+  #endif
+
+#ifdef RABBIT_LABS_YAPPER_BOARD
+    //#define FLIPPER_ZERO_HAT
+    //#define HAS_BATTERY
+    #define HAS_BT
+    //#define HAS_BUTTONS
+    //#define HAS_NEOPIXEL_LED
+    //#define HAS_PWR_MGMT
+    //#define HAS_SCREEN
+    //#define HAS_SD
+    //#define USE_SD
     //#define HAS_TEMP_SENSOR
     #define HAS_GPS
     #define HAS_NIMBLE_2
@@ -3021,6 +3043,8 @@
     #define MEM_LOWER_LIM 10000
   #elif defined(MARAUDER_DEV_BOARD_PRO)
     #define MEM_LOWER_LIM 10000
+#elif defined(RABBIT_LABS_YAPPER_BOARD)
+    #define MEM_LOWER_LIM 10000
   #elif defined(XIAO_ESP32_S3)
     #define MEM_LOWER_LIM 10000
   #elif defined(XIAO_ESP32_C5)
@@ -3126,6 +3150,10 @@
       #define GPS_SERIAL_INDEX 2
       #define GPS_TX 21
       #define GPS_RX 17
+#elif defined(RABBIT_LABS_YAPPER_BOARD)
+      #define GPS_SERIAL_INDEX 2
+      #define GPS_TX 15
+      #define GPS_RX 16
     #elif defined(MARAUDER_MINI)
       #define GPS_SERIAL_INDEX 2
       #define GPS_TX 21
